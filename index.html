@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Mercy 🎉</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
+                url("photo4.jpg.jpeg") no-repeat center/cover;
+    text-align: center;
+    color: white;
+}
+
+.card {
+    background: rgba(0,0,0,0.7);
+    border-radius: 20px;
+    padding: 30px;
+    max-width: 750px;
+    margin: 40px auto;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+.glow {
+    font-size: 32px;
+    font-weight: bold;
+    color: #ff4b5c;
+}
+
+.profile {
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    border: 5px solid white;
+    object-fit: cover;
+}
+
+p {
+    color: #f1f1f1;
+    font-size: 17px;
+    line-height: 1.7;
+}
+
+.slide { display: none; }
+.slide img {
+    width: 100%;
+    border-radius: 15px;
+}
+
+button {
+    margin-top: 20px;
+    padding: 12px 30px;
+    border-radius: 25px;
+    border: none;
+    background: white;
+    color: #ff4b5c;
+    cursor: pointer;
+}
+button:hover {
+    background: #ff4b5c;
+    color: white;
+}
+
+#videoBox {
+    display: none;
+    margin-top: 20px;
+}
+video {
+    width: 100%;
+    border-radius: 15px;
+}
+
+.confetti {
+    position: fixed;
+    width: 8px;
+    height: 8px;
+    top: 0;
+    animation: fall linear infinite;
+}
+@keyframes fall { to { transform: translateY(100vh);} }
+
+.balloon {
+    position: fixed;
+    bottom: -100px;
+    width: 40px;
+    height: 60px;
+    border-radius: 50%;
+    animation: floatUp 10s linear infinite;
+}
+@keyframes floatUp { to { transform: translateY(-120vh);} }
+
+</style>
+
+</head>
+
+<body>
+
+<audio id="bgMusic" loop>
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3">
+</audio>
+
+<div class="card">
+
+<img src="photo1.jpg.jpeg" class="profile">
+
+<h1 class="glow">🎉 Happy Birthday Mercy 🎂</h1>
+
+<p>
+Dear Mercy 💖,<br><br>
+
+Today is a very special day because it's the day someone truly amazing was born.
+You are not just my friend… you are my <b>best friend</b>, my happiness, my strength,
+and honestly one of the most important people in my life.
+
+</p>
+
+<p>
+You’ve always been there for me through everything, and I will never take that for granted.  
+I appreciate you more than words can explain.
+</p>
+
+<p>
+I wish you endless happiness, success, peace, and love.  
+May everything you dream of come true.
+</p>
+
+<p style="color:#ff4b5c; font-weight:bold;">
+❤️ You mean the world to me ❤️
+</p>
+
+<div>
+    <div class="slide"><img src="photo1.jpg.jpeg"></div>
+    <div class="slide"><img src="photo2.jpg.jpeg"></div>
+    <div class="slide"><img src="photo3.jpg.jpeg"></div>
+    <div class="slide"><img src="photo4.jpg.jpeg"></div>
+</div>
+
+<button onclick="surprise()">Click for Surprise 🎁</button>
+
+<div id="videoBox">
+    <h3>🎶 A Special Video for You 🎶</h3>
+    <video controls autoplay>
+        <source src="birthday.mp4.mp4" type="video/mp4">
+    </video>
+</div>
+
+</div>
+
+<script>
+
+document.body.addEventListener("click", () => {
+    document.getElementById("bgMusic").play();
+}, { once: true });
+
+let index = 0;
+function showSlides() {
+    let slides = document.getElementsByClassName("slide");
+    for (let i = 0; i < slides.length; i++) {
+        slides[i].style.display = "none";
+    }
+    index++;
+    if (index > slides.length) index = 1;
+    slides[index-1].style.display = "block";
+    setTimeout(showSlides, 2500);
+}
+showSlides();
+
+function surprise() {
+    document.getElementById("videoBox").style.display = "block";
+}
+
+for (let i=0;i<40;i++){
+ let c=document.createElement("div");
+ c.className="confetti";
+ c.style.left=Math.random()*100+"vw";
+ c.style.backgroundColor=["#fff","#ff4b5c","#ffd700"][Math.floor(Math.random()*3)];
+ c.style.animationDuration=(Math.random()*3+2)+"s";
+ document.body.appendChild(c);
+}
+
+for (let i=0;i<8;i++){
+ let b=document.createElement("div");
+ b.className="balloon";
+ b.style.left=Math.random()*100+"vw";
+ b.style.backgroundColor=["#ff4b5c","#ff9a9e","#fad0c4"][Math.floor(Math.random()*3)];
+ b.style.animationDuration=(Math.random()*5+5)+"s";
+ document.body.appendChild(b);
+}
+
+</script>
+
+</body>
+</html>
